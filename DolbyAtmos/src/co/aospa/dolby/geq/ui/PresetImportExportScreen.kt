@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.FileDownload
@@ -39,17 +40,21 @@ import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -86,6 +91,7 @@ fun PresetImportExportScreen(
     val customPresets = presets.filter { it.isUserDefined }
     var selectedPreset by remember { mutableStateOf<Preset?>(null) }
     var showBatchExport by remember { mutableStateOf(false) }
+    var importMenuExpanded by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val duplicateMessage = stringResource(R.string.dolby_geq_preset_name_exists)
@@ -300,63 +306,117 @@ fun PresetImportExportScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
                             )
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(
-                                    onClick = { importLauncher.launch("*/*") },
-                                    enabled = !isLoading,
-                                    modifier = Modifier.weight(1f),
-                                    shape = CircleShape,
-                                ) {
-                                    Icon(Icons.Rounded.FileUpload, contentDescription = null)
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(stringResource(R.string.preset_import_single))
-                                }
-                                Button(
-                                    onClick = { batchImportLauncher.launch("*/*") },
-                                    enabled = !isLoading,
-                                    modifier = Modifier.weight(1f),
-                                    shape = CircleShape,
-                                ) {
-                                    Icon(Icons.Rounded.FolderCopy, contentDescription = null)
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(stringResource(R.string.preset_import_batch_short))
-                                }
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            OutlinedButton(
-                                onClick = {
-                                    scope.launch {
-                                        runIo {
-                                            exportManager
-                                                .importPresetFromClipboard()
-                                                .fold(
-                                                    onSuccess = { preset ->
-                                                        showImportResult(
-                                                            viewModel.importPreset(preset),
-                                                            preset.name,
+                            Box(modifier = Modifier.fillMaxWidth()) {
+                                SplitButtonLayout(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    leadingButton = {
+                                        SplitButtonDefaults.LeadingButton(
+                                            onClick = { importLauncher.launch("*/*") },
+                                            enabled = !isLoading,
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            Icon(
+                                                Icons.Rounded.FileUpload,
+                                                contentDescription = null,
+                                                modifier =
+                                                    Modifier.size(SplitButtonDefaults.LeadingIconSize),
+                                            )
+                                            Spacer(Modifier.width(8.dp))
+                                            Text(stringResource(R.string.preset_import_single))
+                                        }
+                                    },
+                                    trailingButton = {
+                                        Box {
+                                            SplitButtonDefaults.TrailingButton(
+                                                checked = importMenuExpanded,
+                                                onCheckedChange = { importMenuExpanded = it },
+                                                enabled = !isLoading,
+                                            ) {
+                                                Icon(
+                                                    Icons.Rounded.ArrowDropDown,
+                                                    contentDescription =
+                                                        stringResource(
+                                                            R.string.dolby_more_options
+                                                        ),
+                                                    modifier =
+                                                        Modifier.size(
+                                                            SplitButtonDefaults.TrailingIconSize
+                                                        ),
+                                                )
+                                            }
+                                            DropdownMenu(
+                                                expanded = importMenuExpanded,
+                                                onDismissRequest = { importMenuExpanded = false },
+                                            ) {
+                                                DropdownMenuItem(
+                                                    text = {
+                                                        Text(
+                                                            stringResource(
+                                                                R.string.preset_import_batch_short
+                                                            )
                                                         )
                                                     },
-                                                    onFailure = { error ->
-                                                        ToastHelper.showToast(
-                                                            context,
-                                                            context.getString(
-                                                                R.string.preset_operation_failed,
-                                                                error.message
-                                                                    ?: error::class.simpleName ?: "Unknown error",
-                                                            ),
+                                                    leadingIcon = {
+                                                        Icon(
+                                                            Icons.Rounded.FolderCopy,
+                                                            contentDescription = null,
                                                         )
+                                                    },
+                                                    onClick = {
+                                                        importMenuExpanded = false
+                                                        batchImportLauncher.launch("*/*")
                                                     },
                                                 )
+                                                DropdownMenuItem(
+                                                    text = {
+                                                        Text(
+                                                            stringResource(
+                                                                R.string.preset_paste_clipboard
+                                                            )
+                                                        )
+                                                    },
+                                                    leadingIcon = {
+                                                        Icon(
+                                                            Icons.Rounded.ContentPaste,
+                                                            contentDescription = null,
+                                                        )
+                                                    },
+                                                    onClick = {
+                                                        importMenuExpanded = false
+                                                        scope.launch {
+                                                            runIo {
+                                                                exportManager
+                                                                    .importPresetFromClipboard()
+                                                                    .fold(
+                                                                        onSuccess = { preset ->
+                                                                            showImportResult(
+                                                                                viewModel.importPreset(
+                                                                                    preset
+                                                                                ),
+                                                                                preset.name,
+                                                                            )
+                                                                        },
+                                                                        onFailure = { error ->
+                                                                            ToastHelper.showToast(
+                                                                                context,
+                                                                                context.getString(
+                                                                                    R.string.preset_operation_failed,
+                                                                                    error.message
+                                                                                        ?: error::class
+                                                                                            .simpleName
+                                                                                        ?: "Unknown error",
+                                                                                ),
+                                                                            )
+                                                                        },
+                                                                    )
+                                                            }
+                                                        }
+                                                    },
+                                                )
+                                            }
                                         }
-                                    }
-                                },
-                                enabled = !isLoading,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = CircleShape,
-                            ) {
-                                Icon(Icons.Rounded.ContentPaste, contentDescription = null)
-                                Spacer(Modifier.width(8.dp))
-                                Text(stringResource(R.string.preset_paste_clipboard))
+                                    },
+                                )
                             }
                         }
                     }
@@ -515,25 +575,71 @@ private fun PresetExportCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            IconButton(onClick = onExportFile) {
-                Icon(
-                    imageVector = Icons.Rounded.FileDownload,
-                    contentDescription = stringResource(R.string.preset_export_single),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            }
-            IconButton(onClick = onCopyClipboard) {
-                Icon(
-                    imageVector = Icons.Rounded.ContentCopy,
-                    contentDescription = stringResource(R.string.preset_copy_clipboard),
-                    tint = MaterialTheme.colorScheme.secondary,
-                )
-            }
-            IconButton(onClick = onShare) {
-                Icon(
-                    imageVector = Icons.Rounded.Share,
-                    contentDescription = stringResource(R.string.preset_share),
-                    tint = MaterialTheme.colorScheme.tertiary,
+            var exportMenuExpanded by remember { mutableStateOf(false) }
+            Box {
+                SplitButtonLayout(
+                    leadingButton = {
+                        SplitButtonDefaults.TonalLeadingButton(onClick = onShare) {
+                            Icon(
+                                imageVector = Icons.Rounded.Share,
+                                contentDescription = null,
+                                modifier = Modifier.size(SplitButtonDefaults.LeadingIconSize),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.preset_share))
+                        }
+                    },
+                    trailingButton = {
+                        Box {
+                            SplitButtonDefaults.TonalTrailingButton(
+                                checked = exportMenuExpanded,
+                                onCheckedChange = { exportMenuExpanded = it },
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.ArrowDropDown,
+                                    contentDescription =
+                                        stringResource(R.string.dolby_more_options),
+                                    modifier =
+                                        Modifier.size(SplitButtonDefaults.TrailingIconSize),
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = exportMenuExpanded,
+                                onDismissRequest = { exportMenuExpanded = false },
+                            ) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(stringResource(R.string.preset_export_single))
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Rounded.FileDownload,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    onClick = {
+                                        exportMenuExpanded = false
+                                        onExportFile()
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(stringResource(R.string.preset_copy_clipboard))
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Rounded.ContentCopy,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    onClick = {
+                                        exportMenuExpanded = false
+                                        onCopyClipboard()
+                                    },
+                                )
+                            }
+                        }
+                    },
                 )
             }
         }
