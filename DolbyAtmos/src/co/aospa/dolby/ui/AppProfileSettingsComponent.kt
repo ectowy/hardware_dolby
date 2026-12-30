@@ -80,7 +80,7 @@ fun AppProfileSettingsCard(
         shape = MaterialTheme.shapes.extraLarge,
         colors =
             CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
             ),
     ) {
         Column(modifier = Modifier.padding(20.dp)) {

@@ -1560,7 +1560,7 @@ private fun PresetHeroCard(
                 if (isActive) {
                     colorScheme.primaryContainer
                 } else {
-                    colorScheme.surfaceContainerHigh
+                    colorScheme.surfaceContainer
                 },
             animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
             label = "preset_hero_bg",
