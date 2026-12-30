@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2023-24 Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <!-- Dolby Atmos -->
+    <string name="dolby_title">Dolby Atmos</string>
+    <string name="dolby_enable">Dolby Atmos\'u kullan</string>
+    <string name="dolby_profile_title">Profil seçin</string>
+    <string name="dolby_preset">Grafik ekolayzer</string>
+    <string name="dolby_off">Kapalı</string>
+    <string name="dolby_on">Açık</string>
+    <string name="dolby_low">Düşük</string>
+    <string name="dolby_medium">Orta</string>
+    <string name="dolby_high">Yüksek</string>
+    <string name="dolby_max">Maksimum</string>
+    <string name="dolby_unknown">Bilinmiyor</string>
+    <string name="dolby_retry">Yeniden dene</string>
+    <string name="dolby_close">Kapat</string>
+    <string name="dolby_on_with_profile">Açık (%1$s)</string>
+    <string name="dolby_category_settings">Ayarlar</string>
+    <string name="dolby_bass_enhancer">Bas güçlendirme</string>
+    <string name="dolby_dialogue_enhancer">Diyalog güçlendirme</string>
+    <string name="dolby_spk_virtualizer">Hoparlör sanal ses</string>
+    <string name="dolby_hp_virtualizer">Kulaklık sanal ses</string>
+    <string name="dolby_stereo_widening">Stereo genişletme</string>
+    <string name="dolby_volume_leveler">Ses seviyesi dengeleme</string>
+    <string name="dolby_connect_headphones">Kulaklık bağlayın</string>
+    <string name="dolby_reset_profile">Ayarları sıfırla</string>
+    <string name="dolby_reset_profile_toast">“%1$s” profili sıfırlandı</string>
+
+    <!-- Dolby profiles -->
+    <string name="dolby_profile_dynamic">Dinamik</string>
+    <string name="dolby_profile_video">Film ve video</string>
+    <string name="dolby_profile_music">Müzik</string>
+    <string name="dolby_profile_spatialaudio">Uzamsal ses</string>
+    <string name="dolby_profile_mobility">Hareket halinde</string>
+    <string name="dolby_profile_commute">İşe gidiş geliş</string>
+    <string name="dolby_profile_travel">Seyahat</string>
+    <string name="dolby_profile_game">Oyun</string>
+    <string name="dolby_profile_voice">İnsan sesi</string>
+    <string name="dolby_profile_custom">Özel</string>
+
+    <!-- Dolby equalizer presets -->
+    <string name="dolby_preset_default">Düz (kapalı)</string>
+    <string name="dolby_preset_rock">Rock</string>
+    <string name="dolby_preset_jazz">Caz</string>
+    <string name="dolby_preset_pop">Pop</string>
+    <string name="dolby_preset_classical">Klasik</string>
+    <string name="dolby_preset_hiphop">Hip-hop</string>
+    <string name="dolby_preset_blues">Blues</string>
+    <string name="dolby_preset_electronic">Elektronik müzik</string>
+    <string name="dolby_preset_country">Country</string>
+    <string name="dolby_preset_dance">Dans müziği</string>
+    <string name="dolby_preset_metal">Metal</string>
+
+    <!-- Dolby equalizer UI -->
+    <string name="dolby_geq_slider_label_gain">Kazanç</string>
+    <string name="dolby_geq_preset">Ön ayar</string>
+    <string name="dolby_geq_preset_name">Ön ayar adı</string>
+    <string name="dolby_geq_new_preset">Yeni ön ayar</string>
+    <string name="dolby_geq_rename_preset">Ön ayarı yeniden adlandır</string>
+    <string name="dolby_geq_delete_preset">Ön ayarı sil</string>
+    <string name="dolby_geq_delete_preset_prompt">Bu ön ayar silinsin mi?</string>
+    <string name="dolby_geq_delete_named_prompt">“%1$s” silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="dolby_geq_manage_presets">Ön ayarları yönet</string>
+    <string name="dolby_geq_no_custom_presets">Henüz özel ön ayar yok. Önce ekolayzırda bir ön ayar kaydedin.</string>
+    <string name="dolby_geq_swipe_to_delete">Özel bir ön ayarı silmek için sola kaydırın veya sil simgesine dokunun</string>
+    <string name="dolby_geq_reset_gains">Seviyeleri sıfırla</string>
+    <string name="dolby_geq_reset_gains_prompt">Bu ön ayar varsayılan ayarlara sıfırlansın mı?</string>
+    <string name="dolby_geq_preset_name_exists">Bu ada sahip bir ön ayar zaten var!</string>
+    <string name="dolby_geq_preset_name_empty">Ön ayar adı boş olamaz</string>
+    <string name="dolby_geq_preset_name_too_long">Ön ayar adı çok uzun!</string>
+    <string name="dolby_save_preset">Ön ayarı kaydet</string>
+    <string name="dolby_preset_saved">Ön ayar kaydedildi</string>
+    <string name="dolby_preset_deleted">Ön ayar silindi</string>
+    <string name="dolby_gains_reset">Seviyeler sıfırlandı</string>
+    <string name="dolby_profile_reset">Profil sıfırlandı</string>
+    <string name="dolby_equalizer_summary">Her frekansın sesini ayarlayın</string>
+    <string name="dolby_eq_view_curve">Eğri</string>
+    <string name="dolby_eq_view_sliders">Kaydırıcılar</string>
+    <string name="frequency_response">Frekans yanıtı</string>
+    <string name="dolby_eq_readonly_title">Frekans yanıtı (salt okunur)</string>
+    <string name="dolby_eq_drag_hint">Kazancı ayarlamak için noktaları sürükleyin (±10 dB)</string>
+    <string name="dolby_eq_a11y_position">Bant %1$d / %2$d</string>
+    <string name="dolby_eq_a11y_previous">Önceki bant</string>
+    <string name="dolby_eq_a11y_next">Sonraki bant</string>
+    <string name="dolby_eq_a11y_increase">Kazancı 1 dB artır</string>
+    <string name="dolby_eq_a11y_decrease">Kazancı 1 dB azalt</string>
+    <string name="dolby_eq_readonly_hint">Düzenlemek için farklı bir bant modu veya uyumlu bir ön ayar seçin</string>
+    <string name="locked">Kilitli</string>
+    <string name="band_mode_mismatch">Uyumsuz bant modu</string>
+    <string name="band_mode_mismatch_desc">Bu ön ayar (%1$s), %2$s modunda düzenlenemez.</string>
+    <string name="dolby_eq_switch_to_mode">%1$s moduna geç</string>
+    <string name="band_configuration">Bant yapılandırması</string>
+    <string name="choose_equalizer_precision">Ekolayzır hassasiyetini seçin: daha fazla bant, daha hassas ayar</string>
+    <string name="band_tuner">Bant ayarlayıcı</string>
+    <string name="band_tuner_desc">Bantlar arasında geçiş yapın ve kazancı 0,1 dB adımlarla hassas olarak ayarlayın</string>
+    <string name="band_tuner_position">Bant %1$d / %2$d</string>
+    <string name="band_tuner_label">Bant %1$d · %2$s</string>
+    <string name="band_tuner_previous">Önceki bant</string>
+    <string name="band_tuner_next">Sonraki bant</string>
+    <string name="band_tuner_decrement">−0,1 dB</string>
+    <string name="band_tuner_reset">0 dB</string>
+    <string name="band_tuner_increment">+0,1 dB</string>
+
+    <!-- Dolby intelligent EQ -->
+    <string name="dolby_ieq">Akıllı ekolayzır</string>
+    <string name="dolby_balanced">Dengeli</string>
+    <string name="dolby_warm">Sıcak</string>
+    <string name="dolby_detailed">Ayrıntılı</string>
+
+    <!-- Compose UI -->
+    <string name="dolby_home">Ana sayfa</string>
+    <string name="dolby_equalizer">Ekolayzır</string>
+    <string name="dolby_equalizer_actions">Ekolayzır işlemleri</string>
+    <string name="dolby_more_options">Daha fazla seçenek</string>
+    <string name="dolby_immersive_audio">Sürükleyici ses</string>
+    <string name="dolby_section_profile">Profil</string>
+    <string name="dolby_section_profile_meta">Cihaza özel ayar</string>
+    <string name="dolby_section_sound">Ses</string>
+    <string name="dolby_section_devices">Cihazlar</string>
+    <string name="dolby_section_apps">Uygulamalar</string>
+    <string name="dolby_phone_speaker">Telefon hoparlörü</string>
+    <string name="dolby_headphones">Kulaklıklar</string>
+    <string name="dolby_profile_movie">Film</string>
+    <string name="dolby_profile_spatial">Uzamsal ses</string>
+    <string name="dolby_bass_enhancer_summary">Düşük frekansları güçlendirir</string>
+    <string name="dolby_dialogue_enhancer_summary">Diğer seslerin arka planında konuşmaları öne çıkarır</string>
+    <string name="dolby_dialogue_level_off_summary">Diyalogların özgün ses seviyesini değiştirme</string>
+    <string name="dolby_dialogue_level_low_summary">Sessiz konuşmalarda hafif güçlendirme</string>
+    <string name="dolby_dialogue_level_medium_summary">Günlük dinleme için dengeli konuşma netliği</string>
+    <string name="dolby_dialogue_level_high_summary">Yoğun ses karışımlarında daha belirgin konuşmalar</string>
+    <string name="dolby_dialogue_level_max_summary">Maksimum diyalog öne çıkarma</string>
+    <string name="dolby_current_choice">Geçerli değer: %1$s</string>
+    <string name="dolby_volume_leveler_summary">Yüksek ve düşük sesli sahneleri dengeler</string>
+    <string name="dolby_spk_virtualizer_summary">Dahili hoparlörlerin sesini genişletir</string>
+    <string name="dolby_hp_virtualizer_summary">Kulaklıklarda uzamsal ses</string>
+    <string name="dolby_hp_virtualizer_strength">Uzamsal ses yoğunluğu</string>
+    <string name="dolby_hp_virtualizer_strength_summary">Sanal uzamsal ses genişliğini ayarlar</string>
+    <string name="dolby_stereo_widening_summary">Stereo ses sahnesini genişletir</string>
+    <string name="dolby_graphic_equalizer_summary">%1$s · 10 / 15 / 20 bant</string>
+    <string name="dolby_reset_profile_title">“%1$s” profili sıfırlansın mı?</string>
+    <string name="dolby_reset_profile_message">Bu profilin ekolayzır seviyeleri ve ses ayarları sıfırlanacak. Diğer profiller değişmeyecek.</string>
+    <string name="dolby_reset">Sıfırla</string>
+    <string name="dolby_eq_response">Frekans yanıtı</string>
+    <string name="dolby_eq_bands">Bantlar</string>
+    <string name="dolby_eq_db_range">±10 dB</string>
+    <string name="dolby_eq_save_preset">Yeni ön ayar olarak kaydet</string>
+    <string name="dolby_eq_save_changes">Değişiklikleri kaydet</string>
+    <string name="dolby_eq_custom">Özel</string>
+    <string name="dolby_new">Yeni</string>
+    <string name="dolby_eq_hint">Değişiklikler hemen %1$s profiline uygulanır · yeniden adlandırmak için ön ayarı basılı tutun</string>
+    <string name="dolby_eq_frequency_32">32</string>
+    <string name="dolby_eq_frequency_64">64</string>
+    <string name="dolby_eq_frequency_125">125</string>
+    <string name="dolby_eq_frequency_250">250</string>
+    <string name="dolby_eq_frequency_500">500</string>
+    <string name="dolby_eq_frequency_1k">1 kHz</string>
+    <string name="dolby_eq_frequency_2k">2 kHz</string>
+    <string name="dolby_eq_frequency_4k">4 kHz</string>
+    <string name="dolby_eq_frequency_8k">8 kHz</string>
+    <string name="dolby_eq_frequency_16k">16 kHz</string>
+
+    <!-- Advanced tab -->
+    <string name="dolby_advanced">Gelişmiş</string>
+    <string name="dolby_section_tone">Ton</string>
+    <string name="dolby_section_advanced">İnce ayar</string>
+    <string name="dolby_bass">Bas</string>
+    <string name="dolby_mid">Orta</string>
+    <string name="dolby_treble">Tiz</string>
+    <string name="dolby_bass_level">Bas seviyesi</string>
+    <string name="dolby_mid_level">Orta frekans seviyesi</string>
+    <string name="dolby_treble_level">Tiz seviyesi</string>
+    <string name="dolby_bass_curve">Bas karakteri</string>
+    <string name="dolby_bass_curve_balanced">Dengeli</string>
+    <string name="dolby_bass_curve_sub_boost">Alt bas güçlendirme</string>
+    <string name="dolby_bass_curve_punch">Vurucu</string>
+    <string name="dolby_bass_curve_balanced_summary">Aşırı güçlendirme olmadan düz düşük frekanslar</string>
+    <string name="dolby_bass_curve_sub_boost_summary">En düşük frekansları vurgular</string>
+    <string name="dolby_bass_curve_punch_summary">Baslara daha toparlak ve keskin bir ses verir</string>
+    <string name="dolby_bass_summary">Ekolayzır ayarlarının üzerine düşük geçiren filtre</string>
+    <string name="dolby_mid_summary">Orta aralıktaki vokalleri ve enstrümanları vurgular</string>
+    <string name="dolby_treble_summary">Yüksek frekanslara havadarlık ve ayrıntı katar</string>
+    <string name="dolby_volume_leveler_amount">Ses dengeleme derecesi</string>
+    <string name="dolby_volume_leveler_amount_summary">Düşük ve yüksek sesli sahnelerin ne kadar dengeleneceğini belirler</string>
+    <string name="dolby_ieq_amount">Akıllı ekolayzır yoğunluğu</string>
+    <string name="dolby_ieq_amount_summary">Seçilen akıllı ekolayzır ön ayarının yoğunluğu</string>
+    <string name="dolby_dialogue_ducking">Arka plan sesini kısma</string>
+    <string name="dolby_dialogue_ducking_summary">Konuşma sırasında arka planın ne kadar kısılacağını belirler</string>
+    <string name="dolby_virtual_bass">Sanal bas</string>
+    <string name="dolby_virtual_bass_summary">Küçük hoparlörlerde düşük frekans hissini güçlendirir</string>
+    <string name="dolby_reverb_suppression">Yankı bastırma</string>
+    <string name="dolby_reverb_suppression_summary">Ses karışımından istenmeyen yankıyı kaldırır</string>
+    <string name="dolby_reverb_amount">Yankı bastırma derecesi</string>
+    <string name="dolby_reverb_amount_summary">Yankı bastırmanın yoğunluğunu belirler</string>
+
+    <!-- Per-app audio profiles -->
+    <string name="app_profiles_title">Uygulama ses profilleri</string>
+    <string name="app_profiles_section_meta">Her uygulama için ses</string>
+    <string name="app_profiles_back">Geri</string>
+    <string name="app_profiles_description">Etkin uygulamaya göre Dolby profillerini otomatik olarak değiştir</string>
+    <string name="app_profiles_search_hint">Uygulama ara…</string>
+    <string name="app_profiles_no_apps">Uygulama bulunamadı</string>
+    <string name="app_profiles_loading">Uygulamalar yükleniyor…</string>
+    <string name="app_profiles_clear_all">Tüm uygulama profillerini temizle</string>
+    <string name="app_profiles_clear_all_message">Uygulama profili atamalarının tümü kaldırılsın ve varsayılan profil geri yüklensin mi?</string>
+    <string name="app_profiles_manage">Uygulama profillerini yönet</string>
+    <string name="app_profiles_default">Varsayılan</string>
+    <string name="app_profiles_change">Profili değiştir</string>
+    <string name="app_profiles_choose_profile">Dolby profili seçin</string>
+    <string name="app_profiles_filter_all">Tümü (%1$d)</string>
+    <string name="app_profiles_filter_assigned">Atananlar (%1$d)</string>
+    <string name="app_profiles_refresh">Uygulama listesini yenile</string>
+    <string name="app_profiles_auto_switch">Profilleri otomatik değiştir</string>
+    <string name="app_profiles_show_toasts">Profil bildirimlerini göster</string>
+    <string name="app_profiles_permission_title">Kullanım istatistiği erişimi gerekli</string>
+    <string name="app_profiles_permission_message">Dolby Atmos\'un etkin uygulamayı belirlemesine ve atanan profilleri uygulamasına izin verin.</string>
+    <string name="app_profiles_permission_grant">İzin ver</string>
+    <string name="app_profiles_unknown_error">Yüklü uygulamalar yüklenemedi</string>
+    <string name="app_profile_reset_toast">Profil varsayılana sıfırlandı</string>
+    <string name="app_profile_set_toast">%1$s profili ayarlandı</string>
+    <string name="app_profiles_cleared_toast">Tüm uygulama profilleri temizlendi</string>
+    <string name="app_profile_switch_toast">Dolby: %1$s (%2$s)</string>
+    <string name="app_profile_restore_toast">Dolby: %1$s (varsayılan)</string>
+
+    <!-- Preset import/export -->
+    <string name="preset_import_export">Ön ayar içe ve dışa aktarma</string>
+    <string name="preset_import_title">Ön ayarları içe aktar</string>
+    <string name="preset_import_summary">Bir .ldp dosyasından veya panodan ön ayarları geri yükleyin</string>
+    <string name="preset_export_single">Ön ayarı dışa aktar</string>
+    <string name="preset_import_single">Tek dosya</string>
+    <string name="preset_import_batch_short">Toplu içe aktarma</string>
+    <string name="preset_export_batch">Tüm ön ayarları dışa aktar</string>
+    <string name="preset_copy_clipboard">Panoya kopyala</string>
+    <string name="preset_paste_clipboard">Panodan yapıştır</string>
+    <string name="preset_share">Ön ayarı paylaş</string>
+    <string name="preset_export_success">Ön ayar başarıyla dışa aktarıldı</string>
+    <string name="preset_import_named_success">“%1$s” ön ayarı içe aktarıldı</string>
+    <string name="preset_batch_export_success">%1$d ön ayar dışa aktarıldı</string>
+    <string name="preset_batch_import_success">%2$d ön ayardan %1$d tanesi içe aktarıldı</string>
+    <string name="preset_operation_failed">İşlem başarısız: %1$s</string>
+    <string name="preset_custom_presets">Özel ön ayarlarınız</string>
+    <string name="preset_clipboard_success">Ön ayar panoya kopyalandı</string>
+    <string name="preset_processing">İşleniyor…</string>
+    <string name="preset_batch_export_prompt">Tüm özel ön ayarlar (%1$d) tek bir dosyaya aktarılsın mı?</string>
+    <string name="preset_export_all">Tümünü dışa aktar</string>
+    <string name="preset_search_hint">Ön ayar ara…</string>
+    <string name="preset_search_no_results">Sorguyla eşleşen sonuç yok</string>
+    <string name="preset_filter_all">Tümü</string>
+    <string name="preset_filter_stock">Standart</string>
+    <string name="preset_filter_custom">Özel</string>
+    <string name="preset_filter_autoeq">AutoEQ</string>
+
+    <!-- AutoEQ -->
+    <string name="dolby_autoeq_title">AutoEQ profili uygula</string>
+    <string name="dolby_autoeq_applied">%1$s için AutoEQ uygulandı</string>
+    <string name="dolby_autoeq_preset_name">AutoEQ: %1$s</string>
+    <string name="dolby_autoeq_search_hint">Kulaklık profili ara…</string>
+    <string name="dolby_autoeq_currently_applied">Zaten uygulanmış</string>
+    <string name="dolby_autoeq_clear">Aramayı temizle</string>
+    <string name="dolby_autoeq_search">Ara</string>
+    <string name="dolby_autoeq_active">Etkin profil</string>
+    <string name="dolby_autoeq_selected">Seçili profil</string>
+    <string name="dolby_autoeq_download_failed">%1$s için profil indirilemedi</string>
+    <string name="dolby_autoeq_load_failed">AutoEQ profilleri yüklenemedi</string>
+    <string name="dolby_autoeq_loading">AutoEQ profilleri yükleniyor…</string>
+    <string name="dolby_autoeq_no_results">Eşleşen kulaklık profili bulunamadı</string>
+    <string name="dolby_autoeq_results_count">Profil sayısı: %1$d</string>
+
+</resources>
