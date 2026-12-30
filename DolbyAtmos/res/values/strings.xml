@@ -105,6 +105,10 @@
     <string name="band_tuner_decrement">−0.1 dB</string>
     <string name="band_tuner_reset">0 dB</string>
     <string name="band_tuner_increment">+0.1 dB</string>
+    <string name="band_dock_summary">Band %1$d of %2$d · %3$s</string>
+    <string name="band_dock_decrease">Decrease gain by 1 dB</string>
+    <string name="band_dock_reset">Reset band gain</string>
+    <string name="band_dock_increase">Increase gain by 1 dB</string>
 
     <!-- Dolby intelligent EQ -->
     <string name="dolby_ieq">Intelligent equalizer</string>
