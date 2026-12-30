@@ -8,6 +8,9 @@
 
 package co.aospa.dolby.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,14 +20,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -36,10 +41,9 @@ import androidx.compose.material.icons.rounded.ClearAll
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +52,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -72,6 +78,8 @@ import co.aospa.dolby.R
 import co.aospa.dolby.data.AppInfo
 import co.aospa.dolby.domain.models.AppProfileUiState
 import co.aospa.dolby.geq.ui.ModernConfirmDialog
+import co.aospa.dolby.geq.ui.expressivePress
+import co.aospa.dolby.geq.ui.rememberHapticFeedback
 
 @Composable
 fun AppProfileScreen(
@@ -169,10 +177,38 @@ fun AppProfileScreen(
                         verticalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
                         item(key = "search") {
+                            val searchInteraction = remember { MutableInteractionSource() }
+                            val searchFocused by searchInteraction.collectIsFocusedAsState()
+                            val searchRadius by
+                                animateDpAsState(
+                                    targetValue = if (searchFocused) 16.dp else 28.dp,
+                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                                    label = "search_shape",
+                                )
+                            val searchContainer by
+                                animateColorAsState(
+                                    targetValue =
+                                        if (searchFocused) {
+                                            MaterialTheme.colorScheme.surfaceContainerHighest
+                                        } else {
+                                            MaterialTheme.colorScheme.surfaceContainerHigh
+                                        },
+                                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                                    label = "search_container",
+                                )
                             Surface(
                                 modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                                shape = CircleShape,
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                shape = RoundedCornerShape(searchRadius),
+                                color = searchContainer,
+                                border =
+                                    if (searchFocused) {
+                                        BorderStroke(
+                                            1.dp,
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                                        )
+                                    } else {
+                                        null
+                                    },
                             ) {
                                 Row(
                                     modifier =
@@ -183,12 +219,18 @@ fun AppProfileScreen(
                                     Icon(
                                         imageVector = Icons.Rounded.Search,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        tint =
+                                            if (searchFocused) {
+                                                MaterialTheme.colorScheme.primary
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurfaceVariant
+                                            },
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     TextField(
                                         value = searchQuery,
                                         onValueChange = { searchQuery = it },
+                                        interactionSource = searchInteraction,
                                         placeholder = {
                                             Text(stringResource(R.string.app_profiles_search_hint))
                                         },
@@ -215,57 +257,45 @@ fun AppProfileScreen(
                             }
                         }
                         item(key = "filters") {
+                            val colors = MaterialTheme.colorScheme
+                            val haptic = rememberHapticFeedback()
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
                             ) {
-                                FilterChip(
-                                    selected = !assignedOnly,
-                                    onClick = { assignedOnly = false },
-                                    label = {
-                                        Text(
-                                            stringResource(
-                                                R.string.app_profiles_filter_all,
-                                                state.apps.size,
-                                            )
-                                        )
-                                    },
-                                    leadingIcon =
-                                        if (!assignedOnly) {
-                                            {
-                                                Icon(
-                                                    imageVector = Icons.Rounded.Check,
-                                                    contentDescription = null,
-                                                    modifier =
-                                                        Modifier.size(FilterChipDefaults.IconSize),
-                                                )
-                                            }
-                                        } else null,
-                                    shape = CircleShape,
-                                )
-                                FilterChip(
-                                    selected = assignedOnly,
-                                    onClick = { assignedOnly = true },
-                                    label = {
-                                        Text(
-                                            stringResource(
-                                                R.string.app_profiles_filter_assigned,
-                                                state.appsWithProfiles.size,
-                                            )
-                                        )
-                                    },
-                                    leadingIcon =
+                                AppProfileFilterButton(
+                                    title =
+                                        stringResource(
+                                            R.string.app_profiles_filter_all,
+                                            state.apps.size,
+                                        ),
+                                    checked = !assignedOnly,
+                                    shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
+                                    colors = colors,
+                                    onCheckedChange = {
                                         if (assignedOnly) {
-                                            {
-                                                Icon(
-                                                    imageVector = Icons.Rounded.Check,
-                                                    contentDescription = null,
-                                                    modifier =
-                                                        Modifier.size(FilterChipDefaults.IconSize),
-                                                )
-                                            }
-                                        } else null,
-                                    shape = CircleShape,
+                                            haptic.click()
+                                            assignedOnly = false
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                )
+                                AppProfileFilterButton(
+                                    title =
+                                        stringResource(
+                                            R.string.app_profiles_filter_assigned,
+                                            state.appsWithProfiles.size,
+                                        ),
+                                    checked = assignedOnly,
+                                    shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
+                                    colors = colors,
+                                    onCheckedChange = {
+                                        if (!assignedOnly) {
+                                            haptic.click()
+                                            assignedOnly = true
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f),
                                 )
                             }
                         }
@@ -313,12 +343,74 @@ fun AppProfileScreen(
 }
 
 @Composable
+private fun AppProfileFilterButton(
+    title: String,
+    checked: Boolean,
+    shapes: androidx.compose.material3.ToggleButtonShapes,
+    colors: androidx.compose.material3.ColorScheme,
+    onCheckedChange: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ToggleButton(
+        checked = checked,
+        onCheckedChange = { if (it) onCheckedChange() },
+        modifier = modifier.height(48.dp),
+        shapes = shapes,
+        colors =
+            ToggleButtonDefaults.toggleButtonColors(
+                containerColor = colors.surfaceContainerHigh,
+                contentColor = colors.onSurfaceVariant,
+                checkedContainerColor = colors.primaryContainer,
+                checkedContentColor = colors.onPrimaryContainer,
+            ),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            if (checked) {
+                Icon(
+                    imageVector = Icons.Rounded.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+            }
+            Text(
+                text = title,
+                style =
+                    if (checked) {
+                        MaterialTheme.typography.labelLargeEmphasized
+                    } else {
+                        MaterialTheme.typography.labelLarge
+                    },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
 private fun AppProfileItem(
     app: AppInfo,
     shape: Shape,
     onProfileSelected: (Int) -> Unit,
 ) {
     var showProfileSheet by remember { mutableStateOf(false) }
+    val haptic = rememberHapticFeedback()
+    val interactionSource = remember { MutableInteractionSource() }
+    val containerColor by
+        animateColorAsState(
+            targetValue =
+                if (app.assignedProfile >= 0) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainer
+                },
+            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+            label = "app_profile_row_container",
+        )
     val profiles = stringArrayResource(R.array.dolby_profile_entries)
     val profileValues = stringArrayResource(R.array.dolby_profile_values)
     val assignedIndex = profileValues.indexOfFirst { it.toIntOrNull() == app.assignedProfile }
@@ -330,15 +422,14 @@ private fun AppProfileItem(
         }
 
     Surface(
-        onClick = { showProfileSheet = true },
-        modifier = Modifier.fillMaxWidth(),
+        onClick = {
+            haptic.tick()
+            showProfileSheet = true
+        },
+        modifier = Modifier.fillMaxWidth().expressivePress(interactionSource, scaleDown = 0.97f),
         shape = shape,
-        color =
-            if (app.assignedProfile >= 0) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                MaterialTheme.colorScheme.surfaceContainer
-            },
+        color = containerColor,
+        interactionSource = interactionSource,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(16.dp),

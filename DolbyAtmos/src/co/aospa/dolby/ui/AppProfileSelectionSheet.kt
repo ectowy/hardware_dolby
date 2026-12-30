@@ -8,6 +8,12 @@
 
 package co.aospa.dolby.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +42,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -45,6 +52,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import co.aospa.dolby.R
+import co.aospa.dolby.geq.ui.expressivePress
+import co.aospa.dolby.geq.ui.rememberHapticFeedback
 
 private data class ProfileOption(
     val value: Int,
@@ -140,12 +149,21 @@ private fun ProfileSelectionTile(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val haptic = rememberHapticFeedback()
+    val interactionSource = remember { MutableInteractionSource() }
     Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+        onClick = {
+            haptic.click()
+            onClick()
+        },
+        modifier =
+            Modifier.fillMaxWidth()
+                .aspectRatio(1f)
+                .expressivePress(interactionSource, scaleDown = 0.94f),
         shape = RoundedCornerShape(22.dp),
         color = if (selected) colors.primaryContainer else colors.surfaceContainerHigh,
         contentColor = if (selected) colors.onPrimaryContainer else colors.onSurface,
+        interactionSource = interactionSource,
     ) {
         Box(Modifier.fillMaxSize().padding(10.dp)) {
             Column(
@@ -189,9 +207,14 @@ private fun ProfileSelectionTile(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (selected) {
+            AnimatedVisibility(
+                visible = selected,
+                enter = scaleIn() + fadeIn(),
+                exit = scaleOut() + fadeOut(),
+                modifier = Modifier.align(Alignment.TopEnd),
+            ) {
                 Surface(
-                    modifier = Modifier.align(Alignment.TopEnd).size(22.dp),
+                    modifier = Modifier.size(22.dp),
                     shape = CircleShape,
                     color = colors.primary,
                     contentColor = colors.onPrimary,
